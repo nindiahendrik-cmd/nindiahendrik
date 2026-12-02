@@ -25,6 +25,16 @@ musicButton?.addEventListener('click', async () => {
   } else { music.pause(); musicButton.textContent = '🔇'; }
 });
 
+function copyAccount() {
+  const number = document.getElementById("accountNumber").textContent;
+
+  navigator.clipboard.writeText(number).then(() => {
+    alert("Nomor rekening berhasil disalin!");
+  }).catch(() => {
+    alert("Gagal menyalin nomor rekening.");
+  });
+}
+
 // Waktu 12.00 WIB dipakai sebagai perkiraan karena undangan hanya menyebut Siang / Malam.
 const weddingDate = new Date('2026-12-15T12:00:00+07:00').getTime();
 function updateCountdown() {
